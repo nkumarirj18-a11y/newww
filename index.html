@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special | Akash</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --dark-pink: #c9184a;
+            --bg: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: var(--bg);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.5s ease-in-out;
+            padding: 20px;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Buttons Style */
+        .btn {
+            background: var(--pink);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn:hover { background: var(--dark-pink); transform: scale(1.05); }
+
+        /* Match Game Styles */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 80px);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .cell {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border: 2px solid var(--pink);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        h1 { color: var(--dark-pink); }
+        .heart-bg { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:-1; }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="bg"></div>
+
+    <div class="screen active" id="screen1">
+        <h1>Hey Chikki... ❤️</h1>
+        <p>I have a special question for you.</p>
+        <button class="btn" onclick="nextScreen(2)">Hold for 2 Seconds ⏳</button>
+    </div>
+
+    <div class="screen" id="screen2">
+        <h1>Match the Love! 🧩</h1>
+        <p>Find the hidden rings to proceed</p>
+        <div class="grid" id="gameGrid">
+            </div>
+    </div>
+
+    <div class="screen" id="screen3">
+        <h1>Why I Love You? ✨</h1>
+        <ul style="list-style: none; padding:0; line-height: 2;">
+            <li>⭐ Your smile brightens my day</li>
+            <li>⭐ You are my safe space</li>
+            <li>⭐ Your eyes speak to me</li>
+        </ul>
+        <button class="btn" onclick="nextScreen(4)">One Last Thing...</button>
+    </div>
+
+    <div class="screen" id="screen4">
+        <h1>Will You Be My Valentine? 💍</h1>
+        <p>I promise to love you forever.</p>
+        <div style="display:flex; gap: 20px;">
+            <button class="btn" onclick="celebrate()">YES! ❤️</button>
+            <button class="btn" id="noBtn" onmouseover="moveNo()">No</button>
+        </div>
+    </div>
+
+    <div class="screen" id="screen5">
+        <h1>I Knew It! 😎</h1>
+        <p>We are made for each other.</p>
+        <div style="font-size: 5rem;">❤️</div>
+    </div>
+
+    <script>
+        function nextScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen' + num).classList.add('active');
+            if(num === 2) startMatchGame();
+        }
+
+        // Ring Game Logic
+        function startMatchGame() {
+            const grid = document.getElementById('gameGrid');
+            grid.innerHTML = '';
+            for(let i=0; i<9; i++) {
+                let cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.innerText = '🎁';
+                cell.onclick = function() {
+                    if(i === 4 || i === 7) { // Hidden rings
+                        this.innerText = '💍';
+                        this.style.background = '#ffdce3';
+                        checkWin();
+                    } else {
+                        this.innerText = '❌';
+                    }
+                };
+                grid.appendChild(cell);
+            }
+        }
+
+        let found = 0;
+        function checkWin() {
+            found++;
+            if(found === 2) {
+                setTimeout(() => nextScreen(3), 1000);
+            }
+        }
+
+        // Fun: Run away "No" button
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            nextScreen(5);
+            // Simple Alert or you can add confetti
+            alert("Happy Valentine's Day! ❤️");
+        }
+    </script>
+</body>
+</html>
